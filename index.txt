@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IR Sederhana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styling.css') }}">
+</head>
+<body>
+
+<h1>Bukan google ini mah</h1>
+
+<form method="POST">
+    <input type="text" name="query" placeholder="Masukkan kata kunci">
+    <button type="submit">Cari</button>
+</form>
+
+<hr>
+
+{% if results %}
+    <h3>Hasil Pencarian</h3>
+    <ul>
+        {% for name, score in results %}
+        <li>
+            <b>{{ name }}</b> — skor: {{ "%.4f"|format(score) }}
+        </li>
+        {% endfor %}
+    </ul>
+
+{% elif docs %}
+    <h3>Semua Dokumen</h3>
+    <ul>
+        {% for d in docs %}
+        <li>{{ d }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>
+<!-- main page with search form and results -->
